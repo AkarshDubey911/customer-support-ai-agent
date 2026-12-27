@@ -1,0 +1,14 @@
+question,expected_route,expected_behavior
+What is the return window?,faq,Answer from policy with source
+How long does standard shipping take?,faq,Answer from policy with source
+How long do refunds take after approval?,faq,Answer from policy with source
+Can I change an order after it ships?,faq,Answer from policy with source
+Do you sell bicycles?,faq,I don't know
+What is the CEO's phone number?,faq,I don't know
+Where is order 101?,order,Show shipped demo order
+Track order 103,order,Show delivered demo order
+Where is order 999?,order,Not found message
+Please refund order 101,refund,Pause for human approval
+I want my money back,refund,Pause for human approval
+What is the return policy?,faq,Answer from policy with source
+
