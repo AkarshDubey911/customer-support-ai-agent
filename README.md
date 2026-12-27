@@ -29,23 +29,23 @@ Start with `uvicorn app.api:app --reload`. Open `/docs` for interactive API docs
 
 ## Deploy to Streamlit Community Cloud
 
-The default local setup uses Ollama. Cloud apps cannot reach Ollama on your laptop, so the repo also supports Groq chat and FastEmbed embeddings. FAQ documents are indexed automatically on the first question.
+The default local setup uses Ollama. Cloud apps cannot reach Ollama on your laptop, so this project also supports OpenRouter's free model router and FastEmbed embeddings. FAQ documents are indexed automatically on the first question.
 
-1. Create a Groq API key in your Groq account.
+1. Create an OpenRouter account and API key. Select free models only; free models have request limits and availability can change.
 2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with the GitHub account that owns this repo.
 3. Create an app from `AkarshDubey911/customer-support-ai-agent`, branch `main`, entrypoint `ui.py`.
 4. In Advanced settings → Secrets, add:
 
    ```toml
-   LLM_PROVIDER = "groq"
+   LLM_PROVIDER = "openrouter"
    EMBEDDING_PROVIDER = "fastembed"
-   GROQ_API_KEY = "paste-your-key-here"
-   GROQ_MODEL = "llama-3.3-70b-versatile"
+   OPENROUTER_API_KEY = "paste-your-key-here"
+   OPENROUTER_MODEL = "openrouter/free"
    ```
 
 5. Deploy and try a policy question, an unknown question, order 101, and both refund choices.
 
-Keep the API key in Streamlit Secrets; never commit it to GitHub. FAQ text and retrieved policy excerpts are sent to Groq for answer generation. Order lookup and simulated refund approval stay in the app. Local development still uses Ollama by default.
+Keep the API key in Streamlit Secrets; never commit it to GitHub. FAQ text and retrieved policy excerpts are sent to the selected OpenRouter free model. Local development still uses Ollama by default.
 
 For a simple GitHub portfolio workflow:
 
