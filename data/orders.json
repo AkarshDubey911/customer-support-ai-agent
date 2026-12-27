@@ -1,0 +1,6 @@
+{
+  "101": {"status": "Shipped", "tracking": "DEMO-TRACK-101", "eta": "2026-12-30"},
+  "102": {"status": "Processing", "tracking": null, "eta": "2027-01-02"},
+  "103": {"status": "Delivered", "tracking": "DEMO-TRACK-103", "eta": "2026-12-24"}
+}
+
