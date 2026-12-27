@@ -40,11 +40,17 @@ def answer_policy(question: str) -> dict:
         return {"answer": "I don't know based on the available support documents.", "sources": []}
     context = "\n\n".join(f"[Source: {Path(d.metadata.get('source', 'policy')).name}]\n{d.page_content}" for d, _ in grounded)
     provider = os.getenv("LLM_PROVIDER", "ollama").lower()
-    if provider == "groq":
-        from langchain_groq import ChatGroq
-        if not os.getenv("GROQ_API_KEY"):
-            raise RuntimeError("Set GROQ_API_KEY in Streamlit secrets or the environment to use Groq.")
-        llm = ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+    if provider == "openrouter":
+        from langchain_openai import ChatOpenAI
+        if not os.getenv("OPENROUTER_API_KEY"):
+            raise RuntimeError("Set OPENROUTER_API_KEY in Streamlit secrets or the environment to use OpenRouter.")
+        llm = ChatOpenAI(
+            model=os.getenv("OPENROUTER_MODEL", "openrouter/free"),
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.environ["OPENROUTER_API_KEY"],
+            temperature=0,
+            default_headers={"HTTP-Referer": "https://github.com/AkarshDubey911/customer-support-ai-agent", "X-Title": "Student Support Agent"},
+        )
     elif provider == "ollama":
         llm = ChatOllama(
             model=os.getenv("OLLAMA_CHAT_MODEL", "llama3.2"),
@@ -52,7 +58,7 @@ def answer_policy(question: str) -> dict:
             temperature=0,
         )
     else:
-        raise ValueError("LLM_PROVIDER must be 'ollama' or 'groq'.")
+        raise ValueError("LLM_PROVIDER must be 'ollama' or 'openrouter'.")
     response = llm.invoke(
         "Answer the customer using only the supplied policy excerpts. If they do not answer the question, say exactly: I don't know based on the available support documents. Keep it concise.\n\n"
         f"Question: {question}\n\nPolicy excerpts:\n{context}"
