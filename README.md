@@ -27,25 +27,9 @@ The sample policy is `data/policies.md`. Add PDFs to `data/`; ingestion accepts 
 
 Start with `uvicorn app.api:app --reload`. Open `/docs` for interactive API docs. `POST /chat` takes `{"question":"Where is order 101?","thread_id":"demo-1"}`. A refund returns `approval_required`; then call `POST /approval` with the same thread ID and `{"approved":true}` (or false).
 
-## Deploy to Streamlit Community Cloud
+## Deploy
 
-The default local setup uses Ollama. Cloud apps cannot reach Ollama on your laptop, so this project also supports OpenRouter's free model router and FastEmbed embeddings. FAQ documents are indexed automatically on the first question.
-
-1. Create an OpenRouter account and API key. Select free models only; free models have request limits and availability can change.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with the GitHub account that owns this repo.
-3. Create an app from `AkarshDubey911/customer-support-ai-agent`, branch `main`, entrypoint `ui.py`.
-4. In Advanced settings → Secrets, add:
-
-   ```toml
-   LLM_PROVIDER = "openrouter"
-   EMBEDDING_PROVIDER = "fastembed"
-   OPENROUTER_API_KEY = "paste-your-key-here"
-   OPENROUTER_MODEL = "openrouter/free"
-   ```
-
-5. Deploy and try a policy question, an unknown question, order 101, and both refund choices.
-
-Keep the API key in Streamlit Secrets; never commit it to GitHub. FAQ text and retrieved policy excerpts are sent to the selected OpenRouter free model. Local development still uses Ollama by default.
+This local Ollama setup is intended for development. A normal hosted service cannot reach Ollama on your laptop. For a portfolio deployment, deploy the Streamlit app to a host that supports persistent disk and run Ollama as a private service, or replace the model and embedding clients with a hosted provider and configure secrets in the host dashboard. Keep `chroma_db/` on persistent storage or re-ingest during startup. Do not expose Ollama publicly. Deploying only the UI without a reachable model service will not work.
 
 For a simple GitHub portfolio workflow:
 
@@ -61,5 +45,4 @@ The router uses simple keyword rules; it is a learning demo, not a production cu
 ## Evaluation questions
 
 See `tests/questions.csv`. Fill in measured results after manually trying the questions. The example CSV is a small starter set; expand it to 20–30 questions before claiming evaluation results.
-
 
